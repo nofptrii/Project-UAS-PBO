@@ -110,7 +110,7 @@ ol {
   margin-bottom: 35px;
 }
 .section-title span {
-  color: #d2b48d;
+  color: #ffc0cb;
   font-size: 20px;
   font-weight: 600;
   text-transform: uppercase;
@@ -159,13 +159,13 @@ ol {
   text-transform: uppercase;
   padding: 14px 30px;
   color: #ffffff;
-  background: #d2b48d;
+  background: #795855;
   letter-spacing: 2px;
 }
 
 .site-btn {
   font-size: 14px;
-  color: #ffffff;
+  color: #f8c8dc;
   background: #111111;
   font-weight: 600;
   border: none;
@@ -183,7 +183,7 @@ ol {
   top: 0;
   left: 0;
   z-index: 999999;
-  background: #000;
+  background: #000000;
 }
 
 .loader {
@@ -261,7 +261,7 @@ ol {
   height: 100%;
   left: 0;
   top: 0;
-  background: #000;
+  background: #000000;
   z-index: 99999;
 }
 
@@ -308,7 +308,7 @@ ol {
   Header
 -----------------------*/
 .header {
-  background: #502e22;
+  background: #795855
 }
 
 .header__top {
@@ -385,12 +385,17 @@ ol {
 
 .header__logo {
   position: absolute;
-  left: 50%;
-  top: 25px;
-  margin-left: -60px;
+    left: 50%;
+    top: 50%;
+    transform: translate(-50%, -50%);
+    z-index: 99;
+    display: flex;
+    align-items: center;
+    justify-content: center;
 }
-.header__logo a {
-  display: inline-block;
+.header__logo img {
+  height: 85px;   /* UKURAN PAS */
+    width: auto;
 }
 
 .header__top__right {
@@ -458,11 +463,11 @@ ol {
   position: relative;
   margin-right: -5px;
 }
-.header__menu ul li.active a {
-  background: #111111;
+.header__menu ul li.active a { /* navbar */
+  background: #cab3a6;
 }
 .header__menu ul li:hover a {
-  background: #111111;
+  background: #cab3a6;
 }
 .header__menu ul li:hover .dropdown {
   top: 62px;
@@ -654,7 +659,7 @@ ol {
   transition: all, 0.3s;
 }
 .categories__item:hover {
-  background: #d2b48d;
+  background: #cab3a6;
 }
 .categories__item:hover:after {
   opacity: 1;
@@ -1033,7 +1038,7 @@ ol {
   margin-bottom: 40px;
 }
 .product__item:hover .product__item__pic .product__label span {
-  background: #d2b48d;
+  background: #cab3a6;
   color: #ffffff;
 }
 .product__item:hover .product__item__text .product__item__price {
@@ -3041,95 +3046,135 @@ ol {
   display: none;
 }
 
-/*---------------------
-  Contact
------------------------*/
+/* ===== Contact (lebih rapi & modern, warna coklat senada) ===== */
+
 .contact__address {
   padding-bottom: 40px;
   border-bottom: 1px solid #e8eff4;
   margin-bottom: 70px;
 }
 
+/* Card */
 .contact__address__item {
-  margin-bottom: 30px;
-  border: 1px solid #e1e1e1;
-  padding: 20px;
-  box-sizing: border-box;
-  border-radius: 8px; 
-  background-color: #8c4e22;
-}
-.contact__address__item h6 {
-  color: #ffffff;
-  font-weight: 600;
-  text-transform: uppercase;
-  margin-bottom: 25px;
-}
-.contact__address__item ul li {
-  list-style: none;
-  margin-bottom: 20px;
-  overflow: hidden;
-}
-.contact__address__item ul li:last-child {
-  margin-bottom: 0;
-}
-.contact__address__item ul li span {
-  font-size: 24px;
-  color: #ffffff;
-  margin-right: 25px;
-  float: left;
-}
-.contact__address__item ul li p {
-  font-size: 14px;
-  color: #ffffff;
-  line-height: 26px;
-  margin-bottom: 0;
-  overflow: hidden;
+  
+  padding: 34px 30px;
+
+  /* warna coklat lebih elegan */
+  background: linear-gradient(135deg, #8c4e22 0%, #6f3a17 100%);
+  border: 1px solid rgba(255, 255, 255, 0.14);
+  border-radius: 12px;
+
+  padding: 28px 26px;
+  box-shadow: 0 12px 30px rgba(0, 0, 0, 0.12);
+
+  transition: transform 0.18s ease, box-shadow 0.18s ease;
 }
 
-.contact__text h3 {
+.contact__address__item:hover {
+  transform: translateY(-3px);
+  box-shadow: 0 16px 36px rgba(0, 0, 0, 0.18);
+}
+
+/* Judul */
+.contact__address__item h6 {
   color: #ffffff;
   font-weight: 700;
-  font-style: italic;
-  font-family: "Playfair Display", serif;
-  margin-bottom: 20px;
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+  font-size: 13px;
+  margin-bottom: 18px;
 }
-.contact__text ul {
-  margin-bottom: 35px;
+
+/* List */
+.contact__address__item ul {
+  margin: 0;
+  padding: 0;
 }
-.contact__text ul li {
+
+.contact__address__item ul li {
   list-style: none;
-  font-size: 16px;
+
+  /* bikin ikon & teks sejajar rapi */
+  display: flex;
+  align-items: center;
+  gap: 14px;
+
+  padding: 10px 0;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.14);
+}
+
+.contact__address__item ul li:last-child {
+  border-bottom: 0;
+  padding-bottom: 0;
+}
+
+/* Icon: support span icon_* dan i.fa */
+.contact__address__item ul li span,
+.contact__address__item ul li i {
   color: #ffffff;
-  line-height: 36px;
+  opacity: 0.95;
+
+  /* “fixed width” biar rata kiri */
+  width: 26px;
+  text-align: center;
+
+  font-size: 18px;
+  line-height: 1;
+  flex: 0 0 26px;
+}
+
+/* Teks */
+.contact__address__item ul li p {
+  margin: 0;
+  font-size: 14px;
+  color: #ffffff;
+  line-height: 1.6;
+  opacity: 0.98;
+}
+
+/* Kalau kamu pakai <a> untuk link WA/IG */
+.contact__address__item ul li a {
+  color: #ffffff;
+  text-decoration: none;
+  opacity: 0.98;
+}
+
+.contact__address__item ul li a:hover {
+  text-decoration: underline;
+  opacity: 1;
+}
+
+/* Responsive kecil */
+@media (max-width: 576px) {
+  .contact__address__item {
+    padding: 22px 18px;
+    border-radius: 10px;
+  }
+}
+
+/* ===== (Opsional) kalau bagian contact form masih kepake di template ===== */
+.contact__form form input,
+.contact__form form textarea {
+  width: 100%;
+  border-radius: 10px;
+  border: 1px solid rgba(17, 17, 17, 0.08);
+  background: rgba(250, 250, 250, 0.95);
+  font-size: 14px;
+  padding-left: 18px;
 }
 
 .contact__form form input {
-  width: 100%;
   height: 50px;
-  border: 1px solid #e1e1e1;
-  background: #fafafa;
-  font-size: 14px;
-  color: #ffffff;
-  padding-left: 20px;
-  margin-bottom: 30px;
+  margin-bottom: 18px;
+  color: #111111; /* input sebaiknya teks gelap biar kebaca */
 }
-.contact__form form input:last-child {
-  color: #111111;
-}
+
 .contact__form form textarea {
-  width: 100%;
   height: 140px;
-  border: 1px solid #e1e1e1;
-  background: #fafafa;
-  font-size: 14px;
-  color: #ffffff;
-  padding-left: 20px;
   padding-top: 12px;
-  margin-bottom: 24px;
+  margin-bottom: 18px;
   resize: none;
-}
-.contact__form form textarea:last-child {
-  color: #ffffff;
+  color: #111111;
 }
 
 /*--------------------------------- Responsive Media Quaries -----------------------------*/
@@ -4023,4 +4068,18 @@ ol {
   .checkout__order__products span {
     display: none;
   }
+
+  .best-seller-badge{
+  position: absolute;
+  top: 12px;
+  left: 12px;
+  padding: 6px 10px;
+  font-size: 12px;
+  border-radius: 999px;
+  z-index: 10;
+}
+.product__item__pic{
+  position: relative;
+}
+
 }

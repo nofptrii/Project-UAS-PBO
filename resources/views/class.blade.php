@@ -53,10 +53,9 @@
         <div id="mobile-menu-wrap"></div>
         <div class="offcanvas__option">
             <ul>
-                <li>USD <span class="arrow_carrot-down"></span>
+                <li>IDR <span class="arrow_carrot-down"></span>
                     <ul>
                         <li>IDR</li>
-                        <li>USD</li>
                     </ul>
                 </li>
                 <li>ENG <span class="arrow_carrot-down"></span>
@@ -81,11 +80,7 @@
                         <div class="header__top__inner">
                             <div class="header__top__left">
                                 <ul>
-                                    <li>USD <span class="arrow_carrot-down"></span>
-                                        <ul>
-                                            <li>IDR</li>
-                                            <li>USD</li>
-                                        </ul>
+                                    <li>IDR <span class="arrow_carrot-down"></span>
                                     </li>
                                     <li>ENG <span class="arrow_carrot-down"></span>
                                         <ul>
@@ -294,7 +289,7 @@
                 <div class="col-lg-4 col-md-6 col-sm-6">
                     <div class="footer__about">
                         <div class="footer__logo">
-                            <a href="#"><img src="img/footer-logo.png" alt=""></a>
+                            <a href="#"><img src="img/footer-gifany.png" alt=""></a>
                         </div>
                         <p>Lorem ipsum dolor amet, consectetur adipiscing elit, sed do eiusmod tempor incididunt ut
                         labore dolore magna aliqua.</p>

@@ -3,6 +3,7 @@
 namespace App\Providers;
 
 use Illuminate\Support\ServiceProvider;
+use Illuminate\Support\Facades\View;
 
 class AppServiceProvider extends ServiceProvider
 {
@@ -19,6 +20,16 @@ class AppServiceProvider extends ServiceProvider
      */
     public function boot(): void
     {
-        //
+        View::composer('*', function ($view) {
+            $cart = session('cart', []);
+
+            $cartCount = collect($cart)->sum('qty');
+            $cartTotal = collect($cart)->sum(fn ($item) => $item['price'] * $item['qty']);
+
+            $view->with([
+                'cartCount' => $cartCount,
+                'cartTotal' => $cartTotal,
+            ]);
+        });
     }
 }
